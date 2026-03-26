@@ -37,8 +37,8 @@ copy skills\eod.md     %USERPROFILE%\.claude\commands\eod.md
 |---|---|---|
 | `YOUR_SLACK_CHANNEL_ID` | 確認したいSlackチャンネルのID | チャンネル名右クリック → リンクをコピー → 末尾の英数字 |
 | `YOUR_SLACK_USER_ID` | 自分のSlack User ID | Slackプロフィール → ︙ → メンバーIDをコピー |
-| `YOUR_NOTION_DATASOURCE_ID` | NotionタスクDBのデータソースID | 管理者（山元）から受け取る |
-| `YOUR_NOTION_DATABASE_ID` | NotionタスクDBのデータベースID | 管理者（山元）から受け取る |
+| `YOUR_NOTION_DATASOURCE_ID` | NotionタスクDBのデータソースID | 設定方法教えます（今後チーム運用の可能性があります） |
+| `YOUR_NOTION_DATABASE_ID` | NotionタスクDBのデータベースID | 設定方法教えます（今後チーム運用の可能性があります） |
 
 ### 3. 各ツールをセットアップ
 
