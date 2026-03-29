@@ -38,7 +38,11 @@ description: "朝のチェック。Gmail未読・今日のカレンダー・Noti
 
 4. **Slack 確認**
    - `mcp__slack-mcp-server__slack_get_channel_history` でチャンネルID `YOUR_SLACK_CHANNEL_ID` の最新15件を確認
-   - 自分（`YOUR_SLACK_USER_ID`）へのメンションや未対応の依頼があれば拾う
+   - 自分（`YOUR_SLACK_USER_ID`）へのメンションがあるメッセージを対象に、以下の判定を行う：
+     - `reply_users` に自分のUser IDが**含まれている** → 自分がスレッドで返信済み → **要対応リストから除外**
+     - `reply_users` に自分のUser IDが**含まれていない**（またはreply_count=0） → **要対応**として表示
+   - ただし、自分が返信済みでも `latest_reply` が自分の返信より新しく（他者がその後に返信した可能性）、かつ返信内容が自分への問いかけを含む可能性がある場合は、`mcp__slack-mcp-server__slack_get_thread_replies` でスレッドを取得し確認する
+   - ボット通知（bot_message）は基本スキップ。ただし自分へのメンションが含まれ未対応のものは拾う
 
 ## 報告フォーマット
 
