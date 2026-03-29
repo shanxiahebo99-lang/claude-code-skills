@@ -37,7 +37,7 @@ ntn --version 2>/dev/null || echo "NOT_INSTALLED"
 
 ## STEP 2: スキルファイルのコピー
 
-GitHubから最新の `morning.md` と `eod.md` をダウンロードして、Claude Code のコマンドフォルダに配置する。
+GitHubから最新の `morning.md` をダウンロードして、Claude Code のコマンドフォルダに配置する。
 
 ```bash
 # コマンドフォルダを作成（なければ）
@@ -48,11 +48,6 @@ curl -fsSL "https://raw.githubusercontent.com/shanxiahebo99-lang/claude-code-ski
   -o "$USERPROFILE/.claude/commands/morning.md" 2>/dev/null || \
 curl -fsSL "https://raw.githubusercontent.com/shanxiahebo99-lang/claude-code-skills/master/skills/morning.md" \
   -o "$HOME/.claude/commands/morning.md"
-
-curl -fsSL "https://raw.githubusercontent.com/shanxiahebo99-lang/claude-code-skills/master/skills/eod.md" \
-  -o "$USERPROFILE/.claude/commands/eod.md" 2>/dev/null || \
-curl -fsSL "https://raw.githubusercontent.com/shanxiahebo99-lang/claude-code-skills/master/skills/eod.md" \
-  -o "$HOME/.claude/commands/eod.md"
 ```
 
 ---
@@ -108,7 +103,42 @@ curl -fsSL "https://raw.githubusercontent.com/shanxiahebo99-lang/claude-code-ski
 
 ---
 
-## STEP 6: 認証（未ログインの場合のみ）
+## STEP 6: パーミッション設定
+
+`~/.claude/settings.json` を読み込み、以下の内容を **permissions.allow に追記**する（既存の設定は保持すること）:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "mcp__slack-mcp-server__slack_get_channel_history",
+      "mcp__slack-mcp-server__slack_get_thread_replies"
+    ]
+  }
+}
+```
+
+---
+
+## STEP 7: キーワードトリガーの設定
+
+作業フォルダの `CLAUDE.md` に以下を追記する（既にある場合は末尾に追加）:
+
+```markdown
+## 自動トリガー
+
+ユーザーのメッセージが以下のキーワードを含む場合、対応するスキルを**必ず自動実行**すること。
+
+| キーワード例 | 実行するスキル |
+|---|---|
+| 「おはよう」「おはようございます」「朝」「出勤」 | `/morning` |
+| 「本業終わった」「仕事終わった」「お疲れ」「退勤」「終わった」「終わりー」 | `/morning` |
+```
+
+---
+
+## STEP 8: 認証（未ログインの場合のみ）
 
 ### gws の認証確認
 
@@ -130,7 +160,7 @@ ntn whoami 2>&1
 
 ---
 
-## STEP 7: 完了報告
+## STEP 9: 完了報告
 
 以下のメッセージをユーザーに伝える:
 
@@ -138,6 +168,6 @@ ntn whoami 2>&1
 >
 > **使い方:**
 > - 朝 → 「おはよう」と話しかける → `/morning` が自動で動きます
-> - 本業終わり → 「本業終わった」と話しかける → `/eod` が自動で動きます
+> - 本業終わり → 「本業終わった」と話しかける → `/morning` が自動で動きます
 >
 > **最後に1つ:** Claude Code を一度終了して再起動してください（Slack MCP を有効にするため）
