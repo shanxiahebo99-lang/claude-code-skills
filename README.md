@@ -2,14 +2,13 @@
 
 まなびーいんぐチーム向け Claude Code スキル集。
 
-朝・夕のチェックルーティンを自動化します。
+朝のチェックルーティンを自動化します。
 
 ## 含まれるスキル
 
 | スキル | 呼び出し方 | 内容 |
 |---|---|---|
 | `/morning` | 「おはよう」と話しかける | Gmail・カレンダー・Notion・Slack を一括確認 |
-| `/eod` | 「本業終わった」などと話しかける | まなびーいんぐ作業開始前の状況確認 |
 
 ## 必要なツール
 
@@ -26,12 +25,11 @@
 ```bash
 # Windowsの場合（Claude Codeのコマンドフォルダへコピー）
 copy skills\morning.md %USERPROFILE%\.claude\commands\morning.md
-copy skills\eod.md     %USERPROFILE%\.claude\commands\eod.md
 ```
 
 ### 2. スキルファイル内のプレースホルダーを書き換える
 
-`skills/morning.md` と `skills/eod.md` を開き、以下を自分の値に置換する：
+`skills/morning.md` を開き、以下を自分の値に置換する：
 
 | プレースホルダー | 内容 | 確認方法 |
 |---|---|---|
