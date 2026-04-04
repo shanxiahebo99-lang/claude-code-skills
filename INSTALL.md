@@ -133,7 +133,6 @@ curl -fsSL "https://raw.githubusercontent.com/shanxiahebo99-lang/claude-code-ski
 | キーワード例 | 実行するスキル |
 |---|---|
 | 「おはよう」「おはようございます」「朝」「出勤」 | `/morning` |
-| 「本業終わった」「仕事終わった」「お疲れ」「退勤」「終わった」「終わりー」 | `/morning` |
 ```
 
 ---
@@ -168,6 +167,5 @@ ntn whoami 2>&1
 >
 > **使い方:**
 > - 朝 → 「おはよう」と話しかける → `/morning` が自動で動きます
-> - 本業終わり → 「本業終わった」と話しかける → `/morning` が自動で動きます
 >
 > **最後に1つ:** Claude Code を一度終了して再起動してください（Slack MCP を有効にするため）
